@@ -39,6 +39,7 @@ const line = 'rgba(21,17,31,0.12)';
 const surface = '#ffffff';
 const tint = '#f1eafb';
 const accentSoft = '#b285e0';
+const badgePurple = '#7545b1';
 const ink = '#1b1730';
 const mono = '"JetBrains Mono", "SF Mono", Menlo, Consolas, monospace';
 
@@ -357,7 +358,7 @@ const Card = ({
           fontWeight: 700,
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
-          color: accent ? 'rgba(255,255,255,0.75)' : 'var(--osd-accent)',
+          color: accent ? '#fff' : 'var(--osd-accent)',
         }}
       >
         {label}
@@ -366,7 +367,7 @@ const Card = ({
     <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 38, fontWeight: 700, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
       {title}
     </div>
-    {text && <div style={{ fontSize: 27, lineHeight: 1.45, color: accent ? 'rgba(255,255,255,0.85)' : muted }}>{text}</div>}
+    {text && <div style={{ fontSize: 27, lineHeight: 1.45, color: accent ? '#fff' : muted }}>{text}</div>}
   </div>
 );
 
@@ -376,10 +377,6 @@ const ArrowRight = ({ width = 72 }: { width?: number }) => (
       <path d="M2 16h40M30 4l12 12-12 12" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   </div>
-);
-
-const Caption = ({ children, top = 40 }: { children: ReactNode; top?: number }) => (
-  <div style={{ fontSize: 30, lineHeight: 1.4, color: muted, marginTop: top }}>{children}</div>
 );
 
 
@@ -640,10 +637,10 @@ const StageBox = ({
   </g>
 );
 
-const Badge = ({ x, y, text, soft }: { x: number; y: number; text: string; soft?: boolean }) => (
+const Badge = ({ x, y, text, accent }: { x: number; y: number; text: string; accent?: boolean }) => (
   <g>
-    <rect x={x} y={y} width={text.length * 15 + 48} height={56} rx={8} fill={soft ? tint : surface} stroke={ink} strokeWidth={2} />
-    <text x={x + 24} y={y + 36} fontSize={26} fontWeight={600} fill={ink}>
+    <rect x={x} y={y} width={text.length * 15 + 48} height={56} rx={8} fill={accent ? badgePurple : surface} stroke={ink} strokeWidth={2} />
+    <text x={x + 24} y={y + 36} fontSize={26} fontWeight={600} fill={accent ? '#fff' : ink}>
       {text}
     </text>
   </g>
@@ -731,7 +728,7 @@ const SdlcNow = () => (
         <StageBox x={780} y={90} label="Валидация" inner="✓" dashed />
       </g>
       <g>
-        <Badge x={1020} y={122} text="↔ 1 хендоф: человек ↔ агент" soft />
+        <Badge x={1020} y={122} text="↔ 1 хендоф: человек ↔ агент" accent />
       </g>
     </g>
   </svg>
@@ -794,9 +791,8 @@ const FlowRow = ({ idx, title, badge, children }: { idx: string; title: string; 
         justifyContent: 'center',
         fontSize: 22,
         fontWeight: 600,
-        color: 'var(--osd-accent)',
-        background: tint,
-        border: `1px solid ${accentSoft}`,
+        color: '#fff',
+        background: badgePurple,
         borderRadius: 999,
       }}
     >
@@ -1350,7 +1346,7 @@ const Box = ({
     <div style={{ fontFamily: 'var(--osd-font-display)', fontSize: 32, fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', whiteSpace: 'nowrap' }}>
       {title}
     </div>
-    {sub && <div style={{ fontSize: 23, lineHeight: 1.35, opacity: tone === 'accent' ? 0.85 : 0.8 }}>{sub}</div>}
+    {sub && <div style={{ fontSize: 23, lineHeight: 1.35, opacity: tone === 'accent' ? 1 : 0.8 }}>{sub}</div>}
   </div>
 );
 const Gate = ({ x, y, h = 170 }: { x: number; y: number; h?: number }) => (
@@ -1393,11 +1389,6 @@ const HArrow = ({ x, y, w = 60 }: { x: number; y: number; w?: number }) => (
     <path d={`M2 14h${w - 14}M${w - 22} 4l10 10-10 10`} stroke={accentSoft} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-const DiagramCaption = ({ y, children }: { y: number; children: ReactNode }) => (
-  <div className="rs-in rs-fade" style={{ position: 'absolute', left: PAD, right: PAD, top: y, fontSize: 30, lineHeight: 1.4, color: muted }}>
-    {children}
-  </div>
-);
 const DiagramPage = ({ title, eyebrow, children }: { title: ReactNode; eyebrow?: ReactNode; children: ReactNode }) => (
   <Live>
     <div style={{ position: 'absolute', left: PAD, top: 100, right: PAD }}>
@@ -1425,7 +1416,6 @@ const FlowAnti: Page = () => (
     <Box x={720} y={530} w={480} h={210} tone="dev" title="Разработчик" sub="генерит свой слой спек только под себя" badge="SDD" />
     <HArrow x={1210} y={635} w={80} />
     <Box x={1300} y={530} w={480} h={210} title="Тестировщик" sub="вне SDD, свои сценарии" />
-    <DiagramCaption y={820}>SDD живёт островом у разработчика · требования дублируются · трассировка рвётся</DiagramCaption>
   </DiagramPage>
 );
 
@@ -1463,7 +1453,6 @@ const FlowE2E: Page = () => (
     <Gate x={1194} y={530} />
     <Box x={1328} y={530} w={392} h={170} tone="accent" title="merge / prod" />
     <Box x={470} y={750} w={980} h={90} row title="Тестировщик" sub="держит quality gate после аналитика и после разработчика" />
-    <DiagramCaption y={910}>Одни спеки, один язык, сквозная трассировка: основной профит именно здесь</DiagramCaption>
   </DiagramPage>
 );
 
@@ -1477,7 +1466,6 @@ const FlowV1: Page = () => (
     <Box x={1174} y={470} w={400} h={190} tone="ghost" title="Тестировщик" sub="пишет e2e автотесты отдельным скилом" />
     <HArrow x={1564} y={565} w={50} />
     <Box x={1624} y={470} w={156} h={190} tone="accent" title={<span style={{ fontSize: 24 }}>prod</span>} />
-    <DiagramCaption y={760}>Думали, что e2e напишут тестировщики отдельным шагом. Но это разрывает цикл «код ↔ тесты».</DiagramCaption>
   </DiagramPage>
 );
 
@@ -1491,7 +1479,6 @@ const FlowV2: Page = () => (
     <Gate x={1194} y={470} />
     <Box x={1328} y={470} w={392} h={170} tone="accent" title="merge / prod" />
     <Box x={470} y={690} w={980} h={90} row title="Тестировщик" sub="держит quality gate после аналитика и после разработчика" />
-    <DiagramCaption y={860}>Агент пишет тесты и гоняет их с правками кода в одном цикле. Разрыв этого цикла и есть пережиток.</DiagramCaption>
   </DiagramPage>
 );
 
@@ -1578,7 +1565,6 @@ const HarnessStack: Page = () => (
         </Step>
       </Steps>
     </div>
-    <Caption top={32}>Главный источник контекста: единый источник истины для людей и агентов.</Caption>
   </Frame>
 );
 
@@ -1686,24 +1672,22 @@ const HandoffsExpensive: Page = () => (
           <Heading size={72}>Работа стала короче хендофа</Heading>
         </div>
       </div>
-      <div style={{ marginTop: 16 }}>
-        <BeforePlain />
-      </div>
+      <Step>
+        <div style={{ marginTop: 16 }}>
+          <BeforePlain />
+        </div>
+      </Step>
       <Step>
         <div style={{ marginTop: 24 }}>
           <AfterPlain />
         </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 48, marginTop: 28 }}>
+          <LegendItem color={feColor} label="фронтенд" />
+          <LegendItem color={beColor} label="бекенд" />
+          <LegendItem color={blockerColor} label="блокер / хендоф" stroke />
+        </div>
       </Step>
     </Steps>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 48, marginTop: 28 }}>
-      <LegendItem color={feColor} label="фронтенд" />
-      <LegendItem color={beColor} label="бекенд" />
-      <LegendItem color={blockerColor} label="блокер / хендоф" stroke />
-      <div style={{ flex: 1 }} />
-      <div style={{ fontSize: 30, fontWeight: 600, maxWidth: 760, lineHeight: 1.35 }}>
-        Пока задача идёт от фронтенда к бекенду и обратно, агент уже мог бы её закончить.
-      </div>
-    </div>
     <Footer />
   </Live>
 );
@@ -1727,17 +1711,11 @@ const HandoffsContext: Page = () => (
         <div style={{ marginTop: 24 }}>
           <AfterContext />
         </div>
-      </Step>
-      <Step>
         <div style={{ display: 'flex', alignItems: 'center', gap: 48, marginTop: 28 }}>
           <LegendItem color={ctxColor} label="погружение в бизнес-логику" />
           <LegendItem color={feColor} label="фронтенд" />
           <LegendItem color={beColor} label="бекенд" />
           <LegendItem color={blockerColor} label="блокер / хендоф" stroke />
-          <div style={{ flex: 1 }} />
-          <div style={{ fontSize: 28, fontWeight: 600, maxWidth: 720, lineHeight: 1.35 }}>
-            Каждая передача — это повторное погружение. Дешевле, чтобы фичу целиком вёл один инженер.
-          </div>
         </div>
       </Step>
     </Steps>
@@ -1755,9 +1733,11 @@ const HandoffsSdlc: Page = () => (
           <Heading size={72}>Шесть хендофов против одного</Heading>
         </div>
       </div>
-      <div style={{ marginTop: 16 }}>
-        <SdlcWas />
-      </div>
+      <Step>
+        <div style={{ marginTop: 16 }}>
+          <SdlcWas />
+        </div>
+      </Step>
       <Step>
         <div style={{ marginTop: 28 }}>
           <SdlcNow />
@@ -2057,7 +2037,6 @@ const MeatProxy: Page = () => (
             <p style={{ fontSize: 34, lineHeight: 1.45, marginTop: 40, maxWidth: 820 }}>
               Человек, который слепо копирует и пересылает сырой вывод ИИ, не читая, не понимая и не проверяя его.
             </p>
-            <p style={{ fontSize: 26, lineHeight: 1.4, color: muted, marginTop: 24 }}>«Meat Proxy» — термин из твита @belikeabhayx, август 2026.</p>
           </Step>
         </Steps>
       </div>
@@ -2082,24 +2061,26 @@ const MeatProxyGif: Page = () => (
 // Узкое место переезжает
 const BottleneckFlow: Page = () => (
   <Live style={{ padding: `100px ${PAD}px 0` }}>
-    <Steps>
-      <div className="rs-in">
-        <Eyebrow>Главный тезис</Eyebrow>
-        <div style={{ marginTop: 20 }}>
-          <Heading size={72}>Узкое место переезжает</Heading>
-        </div>
-        <p style={{ fontSize: 30, lineHeight: 1.4, color: muted, margin: '20px 0 0' }}>Локальное ускорение кода создаёт очередь дальше по потоку.</p>
+    <div className="rs-in">
+      <Eyebrow>Главный тезис</Eyebrow>
+      <div style={{ marginTop: 20 }}>
+        <Heading size={72}>Узкое место переезжает</Heading>
       </div>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 28 }}>
-        <FlowRow idx="01" title="До AI" badge="ограничение: код">
-          <FlowNode n="01" label="Постановка" />
-          <FlowNode n="02" label="Спека" />
-          <FlowNode n="03" label="Код" hot />
-          <FlowNode n="04" label="Ревью" />
-          <FlowNode n="05" label="Тесты" />
-          <FlowNode n="06" label="Релиз" />
-          <FlowNode n="07" label="Валидация" />
-        </FlowRow>
+      <p style={{ fontSize: 30, lineHeight: 1.4, color: muted, margin: '20px 0 0' }}>Локальное ускорение кода создаёт очередь дальше по потоку.</p>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 28 }}>
+      <Steps>
+        <Step>
+          <FlowRow idx="01" title="До AI" badge="ограничение: код">
+            <FlowNode n="01" label="Постановка" />
+            <FlowNode n="02" label="Спека" />
+            <FlowNode n="03" label="Код" hot />
+            <FlowNode n="04" label="Ревью" />
+            <FlowNode n="05" label="Тесты" />
+            <FlowNode n="06" label="Релиз" />
+            <FlowNode n="07" label="Валидация" />
+          </FlowRow>
+        </Step>
         <Step>
           <FlowRow idx="02" title="AI в IDE" badge="очередь: ревью + тесты">
             <FlowNode n="01" label="Постановка" />
@@ -2122,11 +2103,8 @@ const BottleneckFlow: Page = () => (
             <FlowNode n="07" label="Валидация" hot />
           </FlowRow>
         </Step>
-      </div>
-      <Step>
-        <p style={{ fontSize: 30, fontWeight: 600, textAlign: 'center', margin: '24px 0 0' }}>AI не убирает ограничения — он переносит их дальше по потоку.</p>
-      </Step>
-    </Steps>
+      </Steps>
+    </div>
     <Footer />
   </Live>
 );
@@ -2212,8 +2190,8 @@ const NeedChip = ({ need }: { need: Need }) => {
         lineHeight: 1,
         padding: '8px 14px',
         borderRadius: 999,
-        background: need === 'base' ? 'var(--osd-accent)' : strong ? tint : 'transparent',
-        color: need === 'base' ? '#fff' : strong ? 'var(--osd-accent)' : muted,
+        background: need === 'base' ? 'var(--osd-accent)' : strong ? badgePurple : 'transparent',
+        color: strong ? '#fff' : muted,
         border: strong ? '1px solid transparent' : `1px solid ${line}`,
         opacity: need === 'none' ? 0.5 : 1,
       }}
@@ -2388,13 +2366,10 @@ const ThreeVectors: Page = () => (
 );
 
 // Опрос зала: изменились ли техпроцессы
-const PollOption = ({ n, children, sub }: { n: string; children: ReactNode; sub?: ReactNode }) => (
+const PollOption = ({ n, children }: { n: string; children: ReactNode }) => (
   <div style={{ width: '100%', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: 40, padding: '32px 44px', background: surface, border: `1px solid ${line}`, borderRadius: 'var(--osd-radius)' }}>
     <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 56, fontWeight: 800, color: 'var(--osd-accent)', width: 80, flex: 'none', textAlign: 'center' }}>{n}</span>
-    <span>
-      <span style={{ display: 'block', fontSize: 42, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.25 }}>{children}</span>
-      {sub && <span style={{ display: 'block', fontSize: 28, color: muted, marginTop: 6 }}>{sub}</span>}
-    </span>
+    <span style={{ fontSize: 42, fontWeight: 600, letterSpacing: '-0.015em', lineHeight: 1.25 }}>{children}</span>
   </div>
 );
 const PollChange: Page = () => (
@@ -2450,7 +2425,7 @@ const NoSilverBullet: Page = () => (
 type Stance = 'focus' | 'think' | 'wait';
 const stanceChip: Record<Stance, CSSProperties> = {
   focus: { background: 'var(--osd-accent)', color: '#fff', border: '1px solid transparent' },
-  think: { background: tint, color: 'var(--osd-accent)', border: '1px solid transparent' },
+  think: { background: badgePurple, color: '#fff', border: '1px solid transparent' },
   wait: { background: 'transparent', color: muted, border: `1px solid ${line}` },
 };
 const Payoff = ({ level, label }: { level: 1 | 2 | 3; label: string }) => (
@@ -2546,11 +2521,6 @@ const Start2026: Page = () => (
         </Step>
       </Steps>
     </div>
-    <Steps>
-      <Step>
-        <Caption top={40}>Ставка на самую быструю отдачу: качаем harness в текущих ролях, роли меняем только в пилотах.</Caption>
-      </Step>
-    </Steps>
   </Frame>
 );
 
@@ -2680,7 +2650,6 @@ const Candidates: Page = () => (
         </Step>
       </Steps>
     </div>
-    <div style={{ fontSize: 22, color: muted, marginTop: 40 }}>* порядок звёзд GitHub, середина 2026, цифры ориентировочные</div>
   </Frame>
 );
 
@@ -2833,9 +2802,6 @@ const RolesH1: Page = () => (
         >
           Общий контекст: спеки и harness
         </div>
-      </Step>
-      <Step>
-        <Caption top={48}>Каждая роль работает с общим контекстом, а не живёт в своём изолированном мире.</Caption>
       </Step>
     </Steps>
   </Frame>
@@ -3379,38 +3345,36 @@ const Agenda: Page = () => (
   </Frame>
 );
 
-// Опросы в чат (онлайн)
+// Опросы в зале
 const PollRoles: Page = () => (
-  <Frame title="🙋 Схлопывание ролей или продукт‑инженеры?" titleSize={64} lead="Напишите в чат:" gap={44}>
+  <Frame title="🙋 Схлопывание ролей или продукт‑инженеры?" titleSize={64} lead="Поднимите руку, если…" gap={44}>
     <div className="rs-steps-col" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Steps>
         <Step>
-          <PollOption n="1" sub="Инженеры, которые в соло делают задачу целиком">
-            Есть подвижки к продукт-инженерам или фулстекам
-          </PollOption>
+          <PollOption n="1">у вас появляются продукт-инженеры или фулстеки</PollOption>
         </Step>
         <Step>
-          <PollOption n="2">В ролях ничего не меняется, и даже не думаем менять</PollOption>
+          <PollOption n="2">в вашей команде роли пока не меняются</PollOption>
         </Step>
         <Step>
-          <PollOption n="3">Я и есть продукт-инженер =)</PollOption>
+          <PollOption n="3">вы сами продукт-инженер</PollOption>
         </Step>
       </Steps>
     </div>
   </Frame>
 );
 const PollSmallTeam: Page = () => (
-  <Frame title="🙋 Кто слышал про tiny team?" lead="Напишите в чат:" gap={44}>
+  <Frame title="🙋 Кто слышал про tiny team?" lead="Поднимите руку, если…" gap={44}>
     <div className="rs-steps-col" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       <Steps>
         <Step>
-          <PollOption n="+">Слышал</PollOption>
+          <PollOption n="1">вы уже слышали про tiny team</PollOption>
         </Step>
         <Step>
-          <PollOption n="−">Не слышал про такой термин</PollOption>
+          <PollOption n="2">вы впервые слышите этот термин</PollOption>
         </Step>
         <Step>
-          <PollOption n="!!">У нас уже tiny team =)</PollOption>
+          <PollOption n="3">у вас уже есть tiny team</PollOption>
         </Step>
       </Steps>
     </div>
@@ -3433,11 +3397,6 @@ const RoleSpeedupDeadEnd: Page = () => (
         </Step>
       </Steps>
     </div>
-    <Steps>
-      <Step>
-        <Caption top={48}>Считать нужно срок фичи целиком, а не скорость каждой роли по отдельности.</Caption>
-      </Step>
-    </Steps>
   </Frame>
 );
 
@@ -3540,7 +3499,7 @@ const PilotsVeterans: Page = () => (
 type StepStatus = 'done' | 'wip' | 'plan';
 const statusChip: Record<StepStatus, CSSProperties> = {
   done: { background: 'var(--osd-accent)', color: '#fff', border: '2px solid transparent' },
-  wip: { background: tint, color: 'var(--osd-accent)', border: '2px solid transparent' },
+  wip: { background: badgePurple, color: '#fff', border: '2px solid transparent' },
   plan: { background: 'transparent', color: muted, border: `2px dashed ${accentSoft}` },
 };
 const StatusRow = ({ n, title, text, status, chip }: { n: string; title: string; text: string; status: StepStatus; chip: string }) => (
@@ -3977,9 +3936,6 @@ const TeamleadSlider: Page = () => (
       <GhostDot at={0.5} />
       <GhostDot at={0.64} />
       <GhostDot at={0.8} />
-      <div style={{ position: 'absolute', left: SCALE_W * 0.5 - 300, width: 600, top: 140, textAlign: 'center', fontSize: 22, color: muted }}>
-        у каждой компании и команды своя точка
-      </div>
       <Steps>
         <Step>
           <svg style={{ position: 'absolute', left: SCALE_W * 0.18, top: 52 }} width={SCALE_W * 0.42} height={36} viewBox={`0 0 ${SCALE_W * 0.42} 36`} fill="none" aria-hidden="true">
@@ -4280,11 +4236,6 @@ const OneLanguage: Page = () => (
       <Step>
         <div style={{ marginTop: 48, paddingLeft: 66, fontSize: 38, lineHeight: 1.4 }}>
           Последние годы мы осознанно делаем все новые продукты на одном языке — <b>и кайфуем от этого</b>.
-        </div>
-      </Step>
-      <Step>
-        <div style={{ position: 'absolute', left: PAD + 66, right: PAD, bottom: 120, fontSize: 26, lineHeight: 1.45, color: muted, borderTop: `1px solid ${line}`, paddingTop: 20 }}>
-          А может, стек и ЯП уже не так важны и в код можно не смотреть? Я считаю, пока нет: периодически лазить в код ещё нужно.
         </div>
       </Step>
     </Steps>
