@@ -18,6 +18,11 @@ import meatProxyImg from './assets/meat-proxy.png';
 import meatProxyVideo from './assets/meat-proxy-reaction.mp4';
 import skillsteamLogo from './assets/skillsteam-logo.svg';
 import nodejsLogo from './assets/nodejs-logo.svg';
+import kordonMark from './assets/products/kordon-mark.svg';
+import artelMark from './assets/products/artel-mark.svg';
+import talentmindLogo from './assets/products/talentmind.svg';
+import qrSddTalk from './assets/qr-sdd-talk.svg';
+import coverSddTalk from './assets/cover-sdd-talk.jpg';
 import tlLogo from './assets/tlconf/tl-logo.svg';
 import chistyakovImg from './assets/tlconf/chistyakov.jpg';
 import usenkoImg from './assets/tlconf/usenko.jpg';
@@ -243,7 +248,7 @@ const BulletList = ({ children, gap = 26 }: { children: ReactNode; gap?: number 
 );
 
 // Разделитель главы.
-const Divider = ({ n, title, sub }: { n: string; title: ReactNode; sub?: ReactNode }) => (
+const Divider = ({ n, title }: { n: string; title: ReactNode }) => (
   <Live style={{ background: tint, padding: `0 ${PAD}px`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
     <div
       style={{
@@ -274,15 +279,10 @@ const Divider = ({ n, title, sub }: { n: string; title: ReactNode; sub?: ReactNo
     <div className="rs-in rs-d1" style={{ marginTop: 40 }}>
       <Heading size={96}>{title}</Heading>
     </div>
-    {sub && (
-      <div className="rs-in rs-d2" style={{ fontSize: 36, lineHeight: 1.4, color: muted, marginTop: 36, maxWidth: 1300 }}>
-        {sub}
-      </div>
-    )}
   </Live>
 );
-const dividerPage = (n: string, title: ReactNode, sub?: ReactNode): Page => () => (
-  <Divider n={n} title={title} sub={sub} />
+const dividerPage = (n: string, title: ReactNode): Page => () => (
+  <Divider n={n} title={title} />
 );
 
 // Крупный тезис на всю страницу.
@@ -980,9 +980,10 @@ const Cover: Page = () => (
     </div>
     <div className="rs-in rs-d1" style={{ marginTop: 40 }}>
       <Heading size={100}>
-        Когда AI пишет весь код:<br />
-        что происходит<br />
-        <A>с&nbsp;ролями в&nbsp;команде</A>
+        Как мы год строили<br />
+        сквозной SDD,<br />
+        а в итоге перестроили<br />
+        <A>все роли в&nbsp;команде</A>
       </Heading>
     </div>
     <div className="rs-in rs-d2" style={{ display: 'flex', alignItems: 'center', gap: 28, marginTop: 72 }}>
@@ -1094,6 +1095,57 @@ const Clients: Page = () => (
 );
 
 
+
+// 04 — Наши продукты
+const MarkLogo = ({ src, name, ai, ink, gold }: { src: string; name: string; ai: string; ink: string; gold: string }) => (
+  <div style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+    <img src={src} alt="" style={{ width: 88, height: 88 }} />
+    <span style={{ fontFamily: 'var(--osd-font-display)', fontSize: 56, fontWeight: 700, letterSpacing: '-0.02em', color: ink, whiteSpace: 'nowrap' }}>
+      {name} <span style={{ color: gold }}>{ai}</span>
+    </span>
+  </div>
+);
+
+const ProductCard = ({ logo, text, cls }: { logo: ReactNode; text: ReactNode; cls: string }) => (
+  <div
+    className={`rs-in ${cls}`}
+    style={{
+      flex: 1,
+      minWidth: 0,
+      background: surface,
+      border: `1px solid ${line}`,
+      borderRadius: 'var(--osd-radius)',
+      padding: '56px 48px 64px',
+      display: 'flex',
+      flexDirection: 'column',
+    }}
+  >
+    <div style={{ flex: 'none', height: 140, display: 'flex', alignItems: 'center' }}>{logo}</div>
+    <div style={{ fontSize: 34, lineHeight: 1.45, marginTop: 40 }}>{text}</div>
+  </div>
+);
+
+const Products: Page = () => (
+  <Frame title="Продуктовое направление" gap={64}>
+    <div style={{ display: 'flex', gap: 40, alignItems: 'stretch' }}>
+      <ProductCard
+        cls="rs-d1"
+        logo={<MarkLogo src={kordonMark} name="Кордон" ai="AI" ink="#0b1324" gold="#e0b04a" />}
+        text="ИИ-шлюз в контуре компании: защита персданных и контроль расходов на модели"
+      />
+      <ProductCard
+        cls="rs-d2"
+        logo={<MarkLogo src={artelMark} name="Артель" ai="AI" ink="#13221D" gold="#E3B24A" />}
+        text="Сотрудники и ИИ-агенты ведут процессы компании на одной доске"
+      />
+      <ProductCard
+        cls="rs-d3"
+        logo={<img src={talentmindLogo} alt="TalentMind" style={{ height: 96 }} />}
+        text="ИИ-оценка soft skills и совместимости кандидатов по записям интервью"
+      />
+    </div>
+  </Frame>
+);
 
 // ─── Глава 01: путь к 100% adoption ──────────────────────────────────────────
 
@@ -1446,14 +1498,96 @@ const Band = ({ y, h, label }: { y: number; h: number; label: string }) => (
 const FlowE2E: Page = () => (
   <DiagramPage title="Сквозной SDD: платформа на всю команду">
     <Box x={460} y={290} w={1000} h={130} tone="accent" title="Спеки в том же репозитории" sub="единый источник истины вместо Jira / Confluence" />
-    <Band y={460} h={420} label="единая SDD-платформа · аналитик · разработчик · тестировщик" />
-    <Box x={200} y={530} w={400} h={170} title="Аналитик" sub="/explore · /propose" />
-    <Gate x={630} y={530} />
-    <Box x={764} y={530} w={400} h={170} tone="dev" title="Разработчик" sub="/apply" />
-    <Gate x={1194} y={530} />
-    <Box x={1328} y={530} w={392} h={170} tone="accent" title="merge / prod" />
-    <Box x={470} y={750} w={980} h={90} row title="Тестировщик" sub="держит quality gate после аналитика и после разработчика" />
+    <Band y={460} h={300} label="единая SDD-платформа · аналитик · разработчик · тестировщик" />
+    <Box x={180} y={530} w={300} h={170} title="Аналитик" sub="/explore · /propose" />
+    <Gate x={500} y={530} />
+    <Box x={624} y={530} w={330} h={170} tone="dev" title="Разработчик" sub="/apply" />
+    <Gate x={974} y={530} />
+    <Box x={1098} y={530} w={324} h={170} title="Тестировщик" sub="e2e" />
+    <HArrow x={1442} y={615} w={50} />
+    <Box x={1512} y={530} w={240} h={170} tone="accent" title={<span style={{ fontSize: 24 }}>merge / prod</span>} />
   </DiagramPage>
+);
+
+// ─── Отсылки на мои доклады (QR → YouTube) ───────────────────────────────────
+const YoutubeIcon = ({ width = 120 }: { width?: number }) => (
+  <svg width={width} height={(width * 20) / 28} viewBox="0 0 28 20" aria-hidden="true">
+    <path
+      d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5c.6-2.2.6-6.9.6-6.9s0-4.7-.6-6.9Z"
+      fill="#FF0000"
+    />
+    <path d="M11.2 14.3 18.5 10l-7.3-4.3v8.6Z" fill="#fff" />
+  </svg>
+);
+
+const TalkQr = ({ src, alt }: { src: string; alt: string }) => (
+  <div
+    style={{
+      position: 'relative',
+      flex: 'none',
+      background: surface,
+      border: `1px solid ${line}`,
+      borderRadius: 'var(--osd-radius)',
+      padding: 44,
+      boxShadow: '0 32px 64px -32px rgba(111,0,255,0.35)',
+    }}
+  >
+    <img src={src} alt={alt} style={{ display: 'block', width: 470, height: 470, imageRendering: 'pixelated' }} />
+    <div
+      style={{
+        position: 'absolute',
+        left: '50%',
+        top: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: 132,
+        height: 104,
+        background: surface,
+        borderRadius: 20,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <YoutubeIcon width={104} />
+    </div>
+  </div>
+);
+
+const TalkRef = ({ cover, alt, qr }: { cover: string; alt: string; qr: ReactNode }) => (
+  <Live style={{ padding: `0 ${PAD}px`, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+    <div
+      className="rs-in"
+      style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 28, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--osd-accent)' }}
+    >
+      <YoutubeIcon width={44} />
+      Подробнее — в моём докладе
+    </div>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 44 }}>
+      <img
+        className="rs-in rs-d1"
+        src={cover}
+        alt={alt}
+        style={{
+          width: 992,
+          height: 558,
+          objectFit: 'cover',
+          borderRadius: 'var(--osd-radius)',
+          boxShadow: '0 32px 64px -32px rgba(21,17,31,0.45)',
+          display: 'block',
+        }}
+      />
+      <div className="rs-in rs-d2 rs-pop">{qr}</div>
+    </div>
+    <Footer />
+  </Live>
+);
+
+const SddTalk: Page = () => (
+  <TalkRef
+    cover={coverSddTalk}
+    alt="Обложка доклада «Spec-Driven Development через все роли команды»"
+    qr={<TalkQr src={qrSddTalk} alt="QR: доклад про SDD на YouTube" />}
+  />
 );
 
 // Схема 3: ошибка с e2e (v1)
@@ -1660,6 +1794,38 @@ const Autonomy: Page = () => (
     </Steps>
     <Footer />
   </Live>
+);
+
+const HandoffTransfer = () => (
+  <div style={{ position: 'relative', flex: 'none', width: 200, height: 180, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--osd-accent)' }}>
+    <div style={{ position: 'absolute', top: 16, left: 0, right: 0, textAlign: 'center', fontSize: 32, fontWeight: 700 }}>хендоф</div>
+    <svg width="136" height="40" viewBox="0 0 136 40" fill="none" aria-hidden="true">
+      <path d="M4 20h124M112 4l16 16-16 16" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  </div>
+);
+
+const HandoffsDefinition: Page = () => (
+  <Frame title="Что такое хендофы" gap={56}>
+    <div className="rs-in rs-d1" style={{ fontSize: 44, lineHeight: 1.4, maxWidth: 1540 }}>
+      <b>Хендоф</b> — передача задачи от одного участника другому.
+    </div>
+    <div className="rs-in rs-d2" style={{ display: 'flex', alignItems: 'center', marginTop: 72 }}>
+      <HopRole label="Аналитик" h={180} size={38} />
+      <HandoffTransfer />
+      <HopRole label="Разработчик" h={180} size={38} />
+      <HandoffTransfer />
+      <HopRole label="Тестировщик" h={180} size={38} />
+    </div>
+    <Steps>
+      <Step>
+        <div style={{ marginTop: 64, borderTop: `2px solid ${line}`, paddingTop: 32, fontSize: 38, lineHeight: 1.4, maxWidth: 1560 }}>
+          Вместе с задачей нужно <A>передать контекст</A>.<br />
+          На стыке — ожидание, уточнения и риск потери деталей.
+        </div>
+      </Step>
+    </Steps>
+  </Frame>
 );
 
 // Хендофы стоят дорого: работа стала короче хендофа
@@ -2495,7 +2661,7 @@ const Start2026: Page = () => (
             sub="во все текущие роли"
             stance="focus"
             chip="фокус"
-            text="Разработка, QA, аналитика на одном harness. Сначала стабилизируем качество"
+            text="Разработка, QA, аналитика на одном harness. Сначала стабилизируем качество. Внедряем SDD"
             payoff={<Payoff level={3} label="быстро" />}
           />
         </Step>
@@ -2525,7 +2691,7 @@ const Start2026: Page = () => (
 );
 
 // ─── Глава 01: Harness ───────────────────────────────────────────────────────
-const Div01 = dividerPage('01', 'Наш путь в AI', 'Год встраивали AI в классические роли: каждой роли — свой агент и общий harness');
+const Div01 = dividerPage('01', 'Наш путь в SDD');
 
 // Контекст vs реализация: куда вкладывались
 const LayerCard = ({ eyebrow, title, items, focus, note }: { eyebrow: string; title: string; items: string[]; focus?: boolean; note: ReactNode }) => (
@@ -2747,11 +2913,11 @@ const HarnessDirections: Page = () => (
 );
 
 // ─── Глава 02: Автономность ──────────────────────────────────────────────────
-const Div03 = dividerPage('03', 'Что на рынке', 'Как перестраивают роли другие: tiny team, схлопывание ролей, продукт-инженер');
-const Div04 = dividerPage('04', 'Трансформация ролей', 'С чего мы начали: пилоты, карта шагов и матрица перекрытия');
-const Div05 = dividerPage('05', 'Кого мы растим', 'Модель компетенций, стеки и грейды продукт-инженера');
-const Div06 = dividerPage('06', 'Как переводим людей', 'Скрининг вместо переаттестации, ИПР и новые процессы');
-const Div07 = dividerPage('07', 'Роль тимлида', 'Что происходит с тимлидом, когда команда становится меньше');
+const Div03 = dividerPage('03', 'Что на рынке');
+const Div04 = dividerPage('04', 'Трансформация ролей');
+const Div05 = dividerPage('05', 'Кого мы растим');
+const Div06 = dividerPage('06', 'Как переводим людей');
+const Div07 = dividerPage('07', 'Роль тимлида');
 
 const BridgesLesson: Page = () => (
   <Shout eyebrow="Урок">
@@ -2760,7 +2926,7 @@ const BridgesLesson: Page = () => (
 );
 
 // ─── Глава 02: Трансформация ролей ───────────────────────────────────────────
-const Div02 = dividerPage('02', 'Почему мы упёрлись в модель', 'Ускорили каждую роль, а задачи всё равно тонут в передачах между людьми');
+const Div02 = dividerPage('02', 'Почему мы упёрлись в модель');
 
 // H1 2026: роли не меняли, но harness — в каждую роль
 const RolesH1: Page = () => (
@@ -2858,7 +3024,7 @@ const LessonTakeaway = ({ n, children }: { n: string; children: ReactNode }) => 
 );
 const Takeaway1: Page = () => (
   <LessonTakeaway n="1">
-    e2e — часть цикла агента. <A>Выносить его в отдельную роль</A> значит рвать цикл
+    e2e (сквозные тесты) — часть<br />цикла агента.<br />{''}<br />Выносить его в отдельную роль<br />{''}<A>{''}</A>значит рвать цикл
   </LessonTakeaway>
 );
 const Takeaway2: Page = () => (
@@ -3243,6 +3409,14 @@ const ConclusionsTitle: Page = () => (
   </Live>
 );
 
+const SddInSmallTeams: Page = () => (
+  <Shout eyebrow={<span style={{ fontSize: 30 }}>Первый вывод</span>} size={88}>
+    В tiny team и командах<br />
+    <span style={{ whiteSpace: 'nowrap' }}>продукт-инженеров</span> SDD внедрять<br />
+    <A>гораздо проще</A>
+  </Shout>
+);
+
 // Личная стратегия для тех, кто на узкой роли
 const PersonalStrategy: Page = () => (
   <Frame title="Ваша личная стратегия" lead="Для тех, кто сейчас на узкой роли: на какой вектор вы ставите?" gap={56}>
@@ -3320,7 +3494,7 @@ const Agenda: Page = () => (
     <BulletList gap={22}>
       <Steps>
         <Step>
-          <Bullet size={36} mark="01">Наш путь: как мы встраивали AI в классические роли</Bullet>
+          <Bullet size={36} mark="01">Наш путь: как мы год строили сквозной SDD, а в итоге перестроили все роли в команде</Bullet>
         </Step>
         <Step>
           <Bullet size={36} mark="02">Почему мы упёрлись в ролевую модель</Bullet>
@@ -3337,9 +3511,6 @@ const Agenda: Page = () => (
         <Step>
           <Bullet size={36} mark="06">Как переводим людей: скрининг, ИПР, процессы</Bullet>
         </Step>
-        <Step>
-          <Bullet size={36} mark="07">Роль тимлида в обозримом будущем</Bullet>
-        </Step>
       </Steps>
     </BulletList>
   </Frame>
@@ -3354,10 +3525,7 @@ const PollRoles: Page = () => (
           <PollOption n="1">у вас появляются продукт-инженеры или фулстеки</PollOption>
         </Step>
         <Step>
-          <PollOption n="2">в вашей команде роли пока не меняются</PollOption>
-        </Step>
-        <Step>
-          <PollOption n="3">вы сами продукт-инженер</PollOption>
+          <PollOption n="2">вы сами продукт-инженер</PollOption>
         </Step>
       </Steps>
     </div>
@@ -3371,10 +3539,7 @@ const PollSmallTeam: Page = () => (
           <PollOption n="1">вы уже слышали про tiny team</PollOption>
         </Step>
         <Step>
-          <PollOption n="2">вы впервые слышите этот термин</PollOption>
-        </Step>
-        <Step>
-          <PollOption n="3">у вас уже есть tiny team</PollOption>
+          <PollOption n="2">у вас уже есть tiny team</PollOption>
         </Step>
       </Steps>
     </div>
@@ -3536,7 +3701,7 @@ const StatusRow = ({ n, title, text, status, chip }: { n: string; title: string;
   </div>
 );
 const TransformPath: Page = () => (
-  <Frame title="Где мы сейчас" lead="Пилоты показали, что модель работает. Теперь дорастаем до неё всей компанией." gap={40}>
+  <Frame title="Где мы сейчас" gap={40}>
     <div className="rs-steps-col" style={{ display: 'flex', flexDirection: 'column' }}>
       <Steps>
         <Step>
@@ -3627,7 +3792,6 @@ const OverlapFrontToBack: Page = () => (
           <MatrixCol
             title="Не может"
             items={[
-              'Битрикс: 1С-выгрузка, товары, торговые предложения',
               'Проектирование БД',
               'Очереди: Rabbit, Kafka',
               'Миграции',
@@ -4103,34 +4267,36 @@ const TeamleadThesis: Page = () => (
   </Shout>
 );
 
+const ActionLevel = ({ title, scope, children }: { title: string; scope: string; children: ReactNode }) => (
+  <div style={{ width: '100%', padding: '36px 40px', background: surface, border: `1px solid ${line}`, borderTop: '6px solid var(--osd-accent)', borderRadius: 'var(--osd-radius)' }}>
+    <Heading size={42}>{title}</Heading>
+    <div style={{ marginTop: 12, fontSize: 26, color: muted }}>{scope}</div>
+    <ul style={{ margin: '32px 0 0', paddingLeft: 28, display: 'flex', flexDirection: 'column', gap: 24, fontSize: 32, lineHeight: 1.4 }}>
+      {children}
+    </ul>
+  </div>
+);
+
 const TeamleadActions: Page = () => (
-  <Frame title="Что может тимлид, а не CTO" lead="Всё в пределах своей команды, без перестройки компании." gap={44}>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+  <Frame title="Что можно сделать уже сейчас" gap={48}>
+    <div className="rs-steps-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 40 }}>
       <Steps>
         <Step>
-          <Takeaway n="1">
-            Поговорить с командой: широкий инженер <A>ценнее на рынке</A>, чем узкий специалист
-          </Takeaway>
+          <ActionLevel title="CEO / CTO" scope="На уровне компании">
+            <li>Объяснить команде: <A>как раньше больше не будет</A></li>
+            <li>Запустить <A>пилоты</A> и собрать команды под полный цикл</li>
+            <li>Развивать общий <A>harness и SDD</A></li>
+            <li>Пересобрать <A>компетенции и грейды</A>, выделить время на переобучение</li>
+          </ActionLevel>
         </Step>
         <Step>
-          <Takeaway n="2">
-            Построить <A>матрицу перекрытия</A>: что каждый уже может делать за соседа
-          </Takeaway>
-        </Step>
-        <Step>
-          <Takeaway n="3">
-            Раздавать задачи <A>через границу ролей</A>: фронт берёт простой бэк и наоборот
-          </Takeaway>
-        </Step>
-        <Step>
-          <Takeaway n="4">
-            Дать одному инженеру провести фичу <A>от спеки до прода</A>
-          </Takeaway>
-        </Step>
-        <Step>
-          <Takeaway n="5">
-            Записать расширение зоны ответственности <A>в ИПР</A> и обсуждать на 1:1
-          </Takeaway>
+          <ActionLevel title="Лиды" scope="Внутри своей команды">
+            <li>Обсудить с командой рост в <A>универсальных инженеров</A></li>
+            <li>Собрать <A>матрицу перекрытия</A> задач</li>
+            <li>Давать задачи <A>через границу ролей</A></li>
+            <li>Провести с инженером фичу <A>от спеки до прода</A></li>
+            <li>Зафиксировать рост <A>в ИПР</A>{' и обсуждать'}<br />на 1:1</li>
+          </ActionLevel>
         </Step>
       </Steps>
     </div>
@@ -4139,6 +4305,27 @@ const TeamleadActions: Page = () => (
 
 // Модель компетенций
 const CompetencyTitle: Page = () => <Shout size={112}>Кого мы растим: модель компетенций</Shout>;
+
+const DelegationLevel: Page = () => (
+  <Frame title="Уровень делегирования" gap={56}>
+    <div className="rs-in rs-d1" style={{ fontSize: 44, lineHeight: 1.4, maxWidth: 1540 }}>
+      Если руководитель способен написать <b>качественное ТЗ</b>, ему проще сразу отдать его <A>агенту</A>.
+    </div>
+    <Steps>
+      <Step>
+        <div style={{ marginTop: 64, borderTop: `2px solid ${line}`, paddingTop: 40 }}>
+          <div style={{ fontSize: 40, lineHeight: 1.3, color: muted, marginBottom: 24 }}>
+            Потенциальная единица делегирования инженеру
+          </div>
+          <Heading size={104}><A>Проблема. Гипотеза.</A></Heading>
+          <div style={{ marginTop: 32, fontSize: 36, lineHeight: 1.4, maxWidth: 1480 }}>
+            Сам уточняет задачу, проверяет гипотезу и доводит решение до результата.
+          </div>
+        </div>
+      </Step>
+    </Steps>
+  </Frame>
+);
 
 const CompetencyAreas: Page = () => (
   <Frame title="Шесть компетенций" lead="Не про языки и фреймворки, а про то, что человек доводит до результата." gap={56}>
@@ -4440,7 +4627,7 @@ const TlcRecommend: Page = () => (
 );
 
 export const meta: SlideMeta = {
-  title: 'Когда AI пишет весь код: что происходит с ролями в команде — Conversations 2026',
+  title: 'Как мы год строили сквозной SDD, а в итоге перестроили все роли в команде — Conversations 2026',
   createdAt: '2026-09-25T17:30:00.000Z',
 };
 
@@ -4448,25 +4635,25 @@ export default [
   Cover,
   About,
   Clients,
+  Products,
   Agenda,
-  PollRoles,
-  PollSmallTeam,
-  // 01 — Наш путь в AI: AI внутри старых ролей
   Div01,
   Adoption100,
+  // 01 — Наш путь в AI: AI внутри старых ролей
   Start2026,
   RolesH1,
   HarnessDirections,
   FlowAnti,
-  ManagementMistake,
+  SddTalk,
   Lesson1,
   FlowE2E,
   FlowV1,
   FlowV2,
   Takeaway1,
-  // 02 — Почему упёрлись в модель: хендофы
   Div02,
   Lesson2,
+  HandoffsDefinition,
+  // 02 — Почему упёрлись в модель: хендофы
   HandoffsExpensive,
   HandoffsContext,
   HandoffsSdlc,
@@ -4480,8 +4667,10 @@ export default [
   BottleneckFlow,
   LessonsConclusion,
   RoleSpeedupDeadEnd,
-  // 03 — Что на рынке
   Div03,
+  PollSmallTeam,
+  // 03 — Что на рынке
+  PollRoles,
   MarketNow,
   SdlcShift,
   ProductEngineer,
@@ -4496,30 +4685,25 @@ export default [
   OverlapBackToFront,
   // 05 — Кого мы растим
   Div05,
+  DelegationLevel,
   CompetencyAreas,
-  StacksAndSpecializations,
-  OneLanguage,
   CompetencyLevels,
   GradesShift,
-  FdeTrack,
-  // 06 — Как переводим людей
   Div06,
   BigtechRecert,
   Screening,
   Damki2,
   NeedToChange,
-  // 07 — Роль тимлида
-  Div07,
-  TeamleadToday,
-  TeamleadCase,
   TeamleadSlider,
   TeamleadThesis,
-  TeamleadActions,
-  // Финал
   ConclusionsTitle,
+  // Финал
+  SddInSmallTeams,
+  TeamleadActions,
   LookBack,
   Questions,
   // Не в показе, вернуть при необходимости:
+  // Div07,
   // PollChange, NoSilverBullet, MarketTitle, TransformTitle, CompetencyTitle, TeamleadTitle,
   // TeamleadTakeaways, PersonalStrategy, ThreeVectors, LessonsOverview, ContextVsImpl,
   // Candidates, OpenSpecBase, HarnessStack, MetaRepo, Skills, GatewayOwn, Autonomy, Fabrica,
